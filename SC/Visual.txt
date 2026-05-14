@@ -1,0 +1,48 @@
+<apex:page controller="StudentController">
+    <apex:form >
+        
+        <!-- FORM -->
+        <apex:pageBlock title="Student Form" id="formBlock">
+            
+            <apex:pageBlockSection columns="2">
+                <apex:inputField value="{!newStudent.Name}"/>
+                <apex:inputField value="{!newStudent.Roll_No__c}"/>
+                <apex:inputField value="{!newStudent.Class__c}"/>
+                <apex:inputField value="{!newStudent.Mobile_No__c}"/>
+            </apex:pageBlockSection>
+            
+            <apex:commandButton value="Save" action="{!saveStudent}" rerender="table"/>
+            <apex:commandButton value="Update" action="{!updateStudent}" rerender="table"/>
+        
+        </apex:pageBlock>
+        
+        <!-- TABLE -->
+        <apex:pageBlock title="Student Records" id="table">
+            
+            <apex:pageBlockTable value="{!studentList}" var="s">
+                
+                <apex:column value="{!s.Name}" headerValue="Name"/>
+                <apex:column value="{!s.Roll_No__c}" headerValue="Roll No"/>
+                <apex:column value="{!s.Class__c}" headerValue="Class"/>
+                <apex:column value="{!s.Mobile_No__c}" headerValue="Mobile No"/>
+                
+                <!-- EDIT BUTTON -->
+                <apex:column >
+                    <apex:commandButton value="Edit" action="{!editStudent}" rerender="formBlock,table">
+                        <apex:param name="id" value="{!s.Id}" assignTo="{!selectedStudentId}"/>
+                    </apex:commandButton>
+                </apex:column>
+                
+                <!-- DELETE BUTTON -->
+                <apex:column >
+                    <apex:commandButton value="Delete" action="{!deleteStudent}" rerender="table">
+                        <apex:param name="id" value="{!s.Id}" assignTo="{!selectedStudentId}"/>
+                    </apex:commandButton>
+                </apex:column>
+                
+            </apex:pageBlockTable>
+        
+        </apex:pageBlock>
+    
+    </apex:form>
+</apex:page>

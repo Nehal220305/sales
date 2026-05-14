@@ -1,0 +1,60 @@
+public class EmailVFController {
+
+    public String toEmail {get; set;}
+    public String subject {get; set;}
+    public String body {get; set;}
+    public String message {get; set;}
+
+    public void sendEmail() {
+
+        if(toEmail == null || !Pattern.matches('^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$', toEmail)) {
+            message = 'Invalid Email ID';
+            return;
+        }
+
+        Messaging.SingleEmailMessage mail = new Messaging.SingleEmailMessage();
+        mail.setToAddresses(new String[] {toEmail});
+        mail.setSubject(subject);
+        mail.setPlainTextBody(body);
+
+        Messaging.SendEmailResult[] result = Messaging.sendEmail(
+            new Messaging.SingleEmailMessage[] { mail }
+        );
+
+        if(result[0].isSuccess()) {
+            message = 'Email Sent Successfully';
+        } else {
+            message = result[0].getErrors()[0].getMessage();
+        }
+    }
+
+    public void sendEmailWithAttachment() {
+
+        if(toEmail == null || !Pattern.matches('^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$', toEmail)) {
+            message = 'Invalid Email ID';
+            return;
+        }
+
+        Messaging.SingleEmailMessage mail = new Messaging.SingleEmailMessage();
+        mail.setToAddresses(new String[] {toEmail});
+        mail.setSubject(subject);
+        mail.setPlainTextBody(body);
+
+        Messaging.EmailFileAttachment attachment = new Messaging.EmailFileAttachment();
+        attachment.setFileName('test.txt');
+        attachment.setBody(Blob.valueOf('Sample content'));
+        attachment.setContentType('text/plain');
+
+        mail.setFileAttachments(new Messaging.EmailFileAttachment[] { attachment });
+
+        Messaging.SendEmailResult[] result = Messaging.sendEmail(
+            new Messaging.SingleEmailMessage[] { mail }
+        );
+
+        if(result[0].isSuccess()) {
+            message = 'Email Sent with Attachment';
+        } else {
+            message = result[0].getErrors()[0].getMessage();
+        }
+    }
+}

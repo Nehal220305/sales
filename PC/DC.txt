@@ -1,0 +1,39 @@
+public class ProductController {
+    
+    public List<Product__c> productList {get; set;}
+    public Product__c newProduct {get; set;}
+    public Id selectedProductId {get; set;}
+    
+    public ProductController() {
+        newProduct = new Product__c();
+        loadProducts();
+    }
+    
+    public void loadProducts() {
+        productList = [SELECT Id, Name, Serial_No__c, Manufacture_Date__c, Expiry_Date__c FROM Product__c];
+    }
+    
+    public void saveProduct() {
+        insert newProduct;
+        newProduct = new Product__c();
+        loadProducts();
+    }
+    
+    public void editProduct() {
+        newProduct = [SELECT Id, Name, Serial_No__c, Manufacture_Date__c, Expiry_Date__c 
+                      FROM Product__c WHERE Id = :selectedProductId];
+    }
+    
+    public void updateProduct() {
+        if(newProduct.Id != null) {
+            update newProduct;
+        }
+        newProduct = new Product__c();
+        loadProducts();
+    }
+    
+    public void deleteProduct() {
+        delete [SELECT Id FROM Product__c WHERE Id = :selectedProductId];
+        loadProducts();
+    }
+}

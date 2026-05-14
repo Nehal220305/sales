@@ -1,0 +1,106 @@
+public class EmployeeMenuSystem {
+
+    public static void performOperation(
+        Integer choice,
+        String name,
+        String empId,
+        String email,
+        Date birthDate,
+        String dept,
+        Id recordId
+    ) {
+
+        if(choice == 1) {
+            // INSERT
+            Employee__c emp = new Employee__c(
+                Name = name,
+                Emp_ID__c = empId,
+                Email__c = email,
+                Birth_Date__c = birthDate,
+                Department__c = dept
+            );
+            insert emp;
+            System.debug('Employee Added');
+        }
+
+        else if(choice == 2) {
+            // VIEW
+            List<Employee__c> empList = [
+                SELECT Id, Name, Emp_ID__c, Email__c, Birth_Date__c, Department__c 
+                FROM Employee__c
+            ];
+
+            for(Employee__c e : empList) {
+                System.debug('Name: ' + e.Name + 
+                             ', Dept: ' + e.Department__c);
+            }
+        }
+
+        else if(choice == 3) {
+            // UPDATE
+            Employee__c emp = [
+                SELECT Id, Name FROM Employee__c 
+                WHERE Id = :recordId
+            ];
+            emp.Name = name;
+            update emp;
+            System.debug('Employee Updated');
+        }
+
+        else if(choice == 4) {
+            // DELETE
+            Employee__c emp = [
+                SELECT Id FROM Employee__c 
+                WHERE Id = :recordId
+            ];
+            delete emp;
+            System.debug('Employee Deleted');
+        }
+
+        else {
+            System.debug('Invalid Choice');
+        }
+    }
+}
+
+
+
+
+//EmployeeMenuSystem.performOperation(
+//    1,
+//    'Nehal Gupta',
+//    'E101',
+//    'nehal@gmail.com',
+//    Date.newInstance(2003,5,1),
+//    'IT',
+//    null
+//);
+
+
+
+//EmployeeMenuSystem.performOperation(
+//    2,
+//    null,null,null,null,null,null
+//);
+
+
+
+//Employee__c e = [SELECT Id FROM Employee__c LIMIT 1];
+
+//EmployeeMenuSystem.performOperation(
+//    3,
+//   'Updated Name',
+//    null,null,null,null,
+//    e.Id
+//);
+
+
+
+//Employee__c e = [SELECT Id FROM Employee__c LIMIT 1];
+
+//EmployeeMenuSystem.performOperation(
+//    4,
+//    null,null,null,null,null,
+//   e.Id
+//);
+

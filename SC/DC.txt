@@ -1,0 +1,40 @@
+public class StudentController {
+    
+    public List<Student__c> studentList {get; set;}
+    public Student__c newStudent {get; set;}
+    public Id selectedStudentId {get; set;}
+    
+    public StudentController() {
+        newStudent = new Student__c();
+        loadStudents();
+    }
+    
+    public void loadStudents() {
+        studentList = [SELECT Id, Name, Roll_No__c, Class__c, Mobile_No__c FROM Student__c];
+    }
+    
+    public void saveStudent() {
+        insert newStudent;
+        newStudent = new Student__c();
+        loadStudents();
+    }
+    
+    // DELETE
+    public void deleteStudent() {
+        delete [SELECT Id FROM Student__c WHERE Id = :selectedStudentId];
+        loadStudents();
+    }
+    
+    // EDIT (Load data into form)
+    public void editStudent() {
+        newStudent = [SELECT Id, Name, Roll_No__c, Class__c, Mobile_No__c 
+                      FROM Student__c WHERE Id = :selectedStudentId];
+    }
+    
+    // UPDATE
+    public void updateStudent() {
+        update newStudent;
+        newStudent = new Student__c();
+        loadStudents();
+    }
+}

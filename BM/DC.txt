@@ -1,0 +1,136 @@
+public class BankMenuSystem {
+
+    public static void performOperation(
+        Integer choice,
+        String name,
+        String custId,
+        String email,
+        Date birthDate,
+        String accType,
+        Id recordId
+    ) {
+
+        if(choice == 1) {
+            // INSERT
+            Customer__c c = new Customer__c(
+                Name = name,
+                Customer_ID__c = custId,
+                Email__c = email,
+                Birth_Date__c = birthDate,
+                Account_Type__c = accType
+            );
+            insert c;
+            System.debug('Customer Added');
+        }
+
+        else if(choice == 2) {
+            // VIEW
+            List<Customer__c> listC = [
+                SELECT Id, Name, Customer_ID__c, Email__c, Account_Type__c 
+                FROM Customer__c
+            ];
+
+            for(Customer__c c : listC) {
+                System.debug(c.Name + ' - ' + c.Account_Type__c);
+            }
+        }
+
+        else if(choice == 3) {
+            // UPDATE
+            Customer__c c = [
+                SELECT Id, Name FROM Customer__c 
+                WHERE Id = :recordId
+            ];
+            c.Name = name;
+            update c;
+            System.debug('Customer Updated');
+        }
+
+        else if(choice == 4) {
+            // DELETE
+            Customer__c c = [
+                SELECT Id FROM Customer__c 
+                WHERE Id = :recordId
+            ];
+            delete c;
+            System.debug('Customer Deleted');
+        }
+
+        else {
+            System.debug('Invalid Choice');
+        }
+    }
+}
+
+
+//BankMenuSystem.performOperation(
+//    1,
+//    'Rahul Sharma',
+//    'C101',
+//    'rahul@gmail.com',
+//    Date.newInstance(2002,10,5),
+//    'Savings',
+//    null
+//);
+
+//To check in debug only :
+
+//List<Customer__c> listC = [
+//    SELECT Name, Customer_ID__c FROM Customer__c
+//];
+
+//for(Customer__c c : listC) {
+//    System.debug(c.Name + ' - ' + c.Customer_ID__c);
+//}
+
+
+
+//—---------------------
+
+//BankMenuSystem.performOperation(
+//    2,
+//    null,null,null,null,null,null
+//);
+
+//—-----------------------
+
+//Customer__c c = [SELECT Id FROM Customer__c WHERE Customer_ID__c = 'C101' LIMIT 1];
+
+//BankMenuSystem.performOperation(
+    3,
+    'Updated Rahul',
+    null,null,null,null,
+    c.Id
+//);
+
+
+//Customer__c c = [
+//    SELECT Name FROM Customer__c 
+//    WHERE Customer_ID__c = 'C101'
+//];
+
+//System.debug('Updated Name: ' + c.Name);
+
+
+
+//—----------------------
+
+//Customer__c c = [SELECT Id FROM Customer__c WHERE Customer_ID__c = 'C101' LIMIT 1];
+
+//BankMenuSystem.performOperation(
+//    4,
+//    null,null,null,null,null,
+//    c.Id
+//);
+
+
+//List<Customer__c> listC = [
+//    SELECT Name FROM Customer__c 
+//    WHERE Customer_ID__c = 'C101'
+//];
+
+//if(listC.isEmpty()) {
+//    System.debug('Record Deleted Successfully');
+//} else {
+//    System.debug('Delete Failed');
+//}

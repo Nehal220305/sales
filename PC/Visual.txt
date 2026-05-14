@@ -1,0 +1,51 @@
+<apex:page controller="ProductController">
+    <apex:form >
+        <apex:pageMessages />
+        <!-- FORM -->
+        <apex:pageBlock title="Product Form" id="formBlock">
+            
+            <apex:pageBlockSection columns="2">
+                <apex:inputField value="{!newProduct.Name}"/>
+                <apex:inputField value="{!newProduct.Serial_No__c}"/>
+                <apex:inputField value="{!newProduct.Manufacture_Date__c}"/>
+                <apex:inputField value="{!newProduct.Expiry_Date__c}"/>
+            </apex:pageBlockSection>
+            
+            <apex:commandButton value="Save" action="{!saveProduct}" rerender="table,formBlock"
+                               rendered="{!ISNULL(newProduct.Id)}"/>
+            
+            <apex:commandButton value="Update" action="{!updateProduct}" rerender="table,formBlock"
+                               rendered="{!NOT(ISNULL(newProduct.Id))}"/>
+        
+        </apex:pageBlock>
+        
+        <!-- TABLE -->
+        <apex:pageBlock title="Product Records" id="table">
+            
+            <apex:pageBlockTable value="{!productList}" var="p">
+                
+                <apex:column value="{!p.Name}" headerValue="Product Name"/>
+                <apex:column value="{!p.Serial_No__c}" headerValue="Serial No"/>
+                <apex:column value="{!p.Manufacture_Date__c}" headerValue="Mfg Date"/>
+                <apex:column value="{!p.Expiry_Date__c}" headerValue="Expiry Date"/>
+                
+                <!-- EDIT -->
+                <apex:column >
+                    <apex:commandButton value="Edit" action="{!editProduct}" rerender="formBlock,table">
+                        <apex:param name="pid" value="{!p.Id}" assignTo="{!selectedProductId}"/>
+                    </apex:commandButton>
+                </apex:column>
+                
+                <!-- DELETE -->
+                <apex:column >
+                    <apex:commandButton value="Delete" action="{!deleteProduct}" rerender="table">
+                        <apex:param value="{!p.Id}" assignTo="{!selectedProductId}"/>
+                    </apex:commandButton>
+                </apex:column>
+                
+            </apex:pageBlockTable>
+        
+        </apex:pageBlock>
+    
+    </apex:form>
+</apex:page>

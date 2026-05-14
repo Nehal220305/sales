@@ -1,0 +1,42 @@
+public class EmailService {
+
+    // WITHOUT ATTACHMENT
+    public static void sendSimpleEmail(String toEmail) {
+        
+        Messaging.SingleEmailMessage mail = new Messaging.SingleEmailMessage();
+        
+        mail.setToAddresses(new String[] { toEmail });
+        mail.setSubject('Test Email');
+        mail.setPlainTextBody('Hello, this is a test email.');
+        
+        Messaging.sendEmail(new Messaging.SingleEmailMessage[] { mail });
+        
+        System.debug('Email Sent');
+    }
+    
+    // WITH ATTACHMENT
+    public static void sendEmailWithAttachment(String toEmail) {
+        
+        Messaging.SingleEmailMessage mail = new Messaging.SingleEmailMessage();
+        
+        mail.setToAddresses(new String[] { toEmail });
+        mail.setSubject('Email with Attachment');
+        mail.setPlainTextBody('Please check attachment.');
+        
+        Messaging.EmailFileAttachment file = new Messaging.EmailFileAttachment();
+        file.setFileName('sample.txt');
+        file.setBody(Blob.valueOf('Sample content'));
+        file.setContentType('text/plain');
+        
+        mail.setFileAttachments(new Messaging.EmailFileAttachment[] { file });
+        
+        Messaging.sendEmail(new Messaging.SingleEmailMessage[] { mail });
+        
+        System.debug('Email Sent with Attachment');
+    }
+}
+
+
+//EmailService.sendSimpleEmail('your_email@gmail.com');
+
+//EmailService.sendEmailWithAttachment('your_email@gmail.com');
